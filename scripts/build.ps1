@@ -82,10 +82,27 @@ foreach ($f in $junk) {
 # 5. 补上游发布包里那些「来自仓库根、不在 x64\Release\a\」的文件。
 #    编译后置事件不拷这些，只搬 a\ 会漏掉。
 #    列表必须与 package_release.ps1 的 $sourceFiles 逐项对齐 —— 少一个就是静默缺件
-#    （TROUBLESHOOTING.md 从 v0.1.33 起就漏了，27 KB 的排障文档一直没进包）。
-foreach ($f in @('OptiScaler.ini', 'setup_windows.bat', 'setup_linux.sh',
-                 'get_streamline.ps1', 'README.md', 'INSTALL-DLSSNR.md',
-                 'TROUBLESHOOTING.md', 'LICENSE')) {
+#    （TROUBLESHOOTING.md 从 v0.1.33 起就漏了，27 KB 的排障文档一直没进包；
+#      get_compatible_fsr4.ps1 在 v0.1.40 又漏了一次）。
+#
+#    所以不再手抄列表：直接从上游 package_release.ps1 里解析 $sourceFiles。
+#    解析失败才退回下面这份硬编码（兜底，保证脚本仍能跑）。
+$sourceFiles = @('OptiScaler.ini', 'setup_windows.bat', 'setup_linux.sh',
+                 'get_streamline.ps1', 'get_compatible_fsr4.ps1',
+                 'README.md', 'INSTALL-DLSSNR.md',
+                 'TROUBLESHOOTING.md', 'LICENSE')
+$pkgScript = Join-Path $SourceDir 'package_release.ps1'
+if (Test-Path $pkgScript) {
+    $pkgText = Get-Content $pkgScript -Raw
+    if ($pkgText -match '(?s)\$sourceFiles\s*=\s*@\((.*?)\)') {
+        $parsed = @([regex]::Matches($matches[1], '"([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
+        if ($parsed.Count -gt 0) {
+            $sourceFiles = $parsed
+            Write-Host "sourceFiles: 从 package_release.ps1 解析到 $($parsed.Count) 项"
+        }
+    }
+}
+foreach ($f in $sourceFiles) {
     $p = Join-Path $SourceDir $f
     if (Test-Path $p) { Copy-Item $p $OutDir -Force }
     else { Write-Host "  (上游没有，跳过) $f" }
@@ -174,10 +191,12 @@ if (-not (Test-Path $dll)) { throw "产物缺 OptiScaler.dll" }
 $font = Join-Path $OutDir "font\wqy-microhei.ttc"
 if (-not (Test-Path $font)) { throw "产物缺 font\wqy-microhei.ttc —— 中文字体会渲染不出来" }
 
-# 上游 $sourceFiles 里每个都必须在（少一个就是静默缺件）
-foreach ($f in @('OptiScaler.ini', 'INSTALL-DLSSNR.md', 'TROUBLESHOOTING.md', 'LICENSE')) {
-    if (-not (Test-Path (Join-Path $OutDir $f))) { throw "产物缺 $f（上游发布包里有）" }
+# 上游 $sourceFiles 里每个都必须在（少一个就是静默缺件）。
+# 用上面解析出来的 $sourceFiles，而不是再抄一份 —— 抄一份就会再漏。
+foreach ($f in $sourceFiles) {
+    if (-not (Test-Path (Join-Path $OutDir $f))) { throw "产物缺 $f（上游 package_release.ps1 的 `$sourceFiles 里有）" }
 }
+Write-Host "sourceFiles 自检: $($sourceFiles.Count) 项齐全"
 
 # Streamline 若声明要带，6 个 DLL 一个都不能少（清单见 redist\streamline\manifest.json）
 if ($includeStreamline) {
