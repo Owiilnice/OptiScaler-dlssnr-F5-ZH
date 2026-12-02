@@ -55,6 +55,108 @@
    }
   ]
  },
+ "OptiScaler/upscalers/IFeature_Dx11.cpp": {
+  "Output Scaling": [
+   {
+    "zh": "Output Scaling",
+    "note": "OS_Dx11 构造函数的对象名（GPU 调试名，RenderDoc/PIX 可见）。同名串在 menu_common.cpp 是界面标签，那里照常译。"
+   }
+  ],
+  "Magnifier": [
+   {
+    "zh": "Magnifier",
+    "note": "Magnifier_Dx11 的对象名，同上"
+   }
+  ]
+ },
+ "OptiScaler/upscalers/IFeature_Dx12.cpp": {
+  "Output Scaling": [
+   {
+    "zh": "Output Scaling",
+    "note": "OS_Dx12 的对象名，同 IFeature_Dx11"
+   }
+  ],
+  "Magnifier": [
+   {
+    "zh": "Magnifier",
+    "note": "Magnifier_Dx12 的对象名"
+   }
+  ]
+ },
+ "OptiScaler/upscalers/IFeature_VkwDx12.cpp": {
+  "Color": [
+   {
+    "zh": "Color",
+    "note": "SetVkObjectName 的 Vulkan 调试对象名。同名串在状态页是界面标签，那里照常译。"
+   }
+  ],
+  "Depth": [
+   {
+    "zh": "Depth",
+    "note": "同上"
+   }
+  ],
+  "Output": [
+   {
+    "zh": "Output",
+    "note": "同上"
+   }
+  ],
+  "Exposure": [
+   {
+    "zh": "Exposure",
+    "note": "同上"
+   }
+  ]
+ },
+ "OptiScaler/inputs/FG/FSR3_Dx12_FG.cpp": {
+  "Depth Scale": [
+   {
+    "zh": "Depth Scale",
+    "note": "DS_Dx12 的对象名（GPU 调试名）"
+   }
+  ]
+ },
+ "OptiScaler/inputs/FG/Upscaler_Inputs_Dx12.cpp": {
+  "Depth Scale": [
+   {
+    "zh": "Depth Scale",
+    "note": "DS_Dx12 的对象名（GPU 调试名）"
+   }
+  ]
+ },
+ "OptiScaler/hooks/Streamline_Hooks.cpp": {
+  "Common": [
+   {
+    "zh": "Common",
+    "note": "g_commonPlugin 的 PluginHook 标签，和 sl.common / DLSS / Reflex 等并列，是模块标识不是界面文案"
+   }
+  ]
+ },
+ "OptiScaler/framegen/mfgunlock/MfgUnlock.cpp": {
+  ")": [
+   {
+    "zh": ")",
+    "note": "日志拼接的右括号（\"midpoint=not applied (\" + failure + \")\"）。译成全角会让日志括号不配对。"
+   }
+  ]
+ },
+ "OptiScaler/native/VkFrameSource.cpp": {
+  "motion vectors": [
+   {
+    "zh": "motion vectors",
+    "note": "share() 的 Vulkan 资源调试名，RenderDoc 里可见"
+   }
+  ]
+ },
+ "OptiScaler/native/NativeDriver.cpp": {
+  "Neural Rendering": [
+   {
+    "zh": "神经渲染",
+    "note": "OpticalUsers() 的返回值，用于状态行显示。全局规则默认保持英文（因为 DlssNr_Dx12/Vk 的 GPU 对象名同名），这里必须译。"
+   }
+  ]
+ },
  "OptiScaler/menu/menu_common.cpp": {
   "Auto": [
    {

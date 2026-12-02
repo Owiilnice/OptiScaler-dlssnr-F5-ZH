@@ -1,5 +1,7 @@
 {
  "_comment": "字面量改写的作用范围。只碰这些文件，其他文件一律不动 —— 这是防止误译 ini 键名、DLL 名、日志串的第一道闸。上游在 menu/ 或 dlssnr/ 下新增源文件会自动纳入。",
+ "_why_not_root": "OptiScaler/ 根目录的 Config.cpp 全是 ini 读写（readString/SetValue 的 section 与 key 名），绝不能碰。dllmain.cpp 是唯一例外，它只有通知标题与 quirk 日志。",
+ "_why_no_config": "OptiScaler/output/ 里是 HDR 输出状态串（SdrToHdr_Common.h），被 menu/StatusPageRules.h 剥前缀后显示，必须与那边的 prefix 一起译。",
  "globs": [
   "OptiScaler/menu/**/*.cpp",
   "OptiScaler/menu/**/*.h",
@@ -7,9 +9,32 @@
   "OptiScaler/dlssnr/**/*.h",
   "OptiScaler/shaders/dlssnr/**/*.cpp",
   "OptiScaler/shaders/dlssnr/**/*.inl",
-  "OptiScaler/output/**/*.h"
+  "OptiScaler/output/**/*.h",
+  "OptiScaler/native/**/*.cpp",
+  "OptiScaler/native/**/*.h",
+  "OptiScaler/resource_tracking/**/*.cpp",
+  "OptiScaler/resource_tracking/**/*.h",
+  "OptiScaler/upscalers/**/*.cpp",
+  "OptiScaler/upscalers/**/*.h",
+  "OptiScaler/framegen/**/*.cpp",
+  "OptiScaler/framegen/**/*.h",
+  "OptiScaler/hooks/**/*.cpp",
+  "OptiScaler/hooks/**/*.h",
+  "OptiScaler/inputs/**/*.cpp",
+  "OptiScaler/inputs/**/*.h",
+  "OptiScaler/proxies/**/*.cpp",
+  "OptiScaler/proxies/**/*.h",
+  "OptiScaler/plugins/**/*.cpp",
+  "OptiScaler/plugins/**/*.h",
+  "OptiScaler/misc/**/*.cpp",
+  "OptiScaler/misc/**/*.h",
+  "OptiScaler/shaders/*.cpp",
+  "OptiScaler/shaders/*.h",
+  "OptiScaler/dllmain.cpp"
  ],
  "exclude": [
-  "OptiScaler/menu/font/ChineseGlyphRanges.h"
+  "OptiScaler/menu/font/ChineseGlyphRanges.h",
+  "OptiScaler/native/F5LowShaderBytecode.h",
+  "OptiScaler/misc/CustomProviders.h"
  ]
 }
