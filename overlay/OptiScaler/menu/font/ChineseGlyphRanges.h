@@ -3,7 +3,7 @@
 // Generated glyph range table for the Simplified Chinese localization.
 // Covers Basic Latin / Latin-1, common punctuation, CJK punctuation, fullwidth forms,
 // plus every CJK character that actually appears in the translated UI strings
-// (1030 distinct non-ASCII code points).
+// (1035 distinct non-ASCII code points).
 //
 // Used instead of ImFontAtlas::GetGlyphRangesDefault() (Latin only) so the Chinese
 // interface text renders with the bundled/loaded CJK font.
@@ -203,6 +203,7 @@ inline const ImWchar* ChineseGlyphRanges()
     0x5546, 0x5546,
     0x554a, 0x554a,
     0x5565, 0x5565,
+    0x5582, 0x5582,
     0x5584, 0x5584,
     0x5608, 0x5608,
     0x5634, 0x5634,
@@ -230,6 +231,7 @@ inline const ImWchar* ChineseGlyphRanges()
     0x57df, 0x57df,
     0x57fa, 0x57fa,
     0x5806, 0x5806,
+    0x5851, 0x5851,
     0x586b, 0x586b,
     0x5883, 0x5883,
     0x589e, 0x589e,
@@ -338,7 +340,7 @@ inline const ImWchar* ChineseGlyphRanges()
     0x5fae, 0x5fae,
     0x5fc3, 0x5fc3,
     0x5fc5, 0x5fc5,
-    0x5fd7, 0x5fd8,
+    0x5fd7, 0x5fd9,
     0x5feb, 0x5feb,
     0x5ffd, 0x5ffd,
     0x6001, 0x6001,
@@ -413,6 +415,7 @@ inline const ImWchar* ChineseGlyphRanges()
     0x642c, 0x642d,
     0x6446, 0x6447,
     0x6495, 0x6495,
+    0x64a4, 0x64a4,
     0x64ad, 0x64ad,
     0x64cd, 0x64ce,
     0x64e6, 0x64e6,
@@ -466,7 +469,7 @@ inline const ImWchar* ChineseGlyphRanges()
     0x675f, 0x675f,
     0x6761, 0x6761,
     0x6765, 0x6765,
-    0x677e, 0x677e,
+    0x677e, 0x677f,
     0x6781, 0x6781,
     0x6784, 0x6784,
     0x6790, 0x6790,

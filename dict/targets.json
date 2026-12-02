@@ -6,7 +6,8 @@
   "OptiScaler/dlssnr/**/*.cpp",
   "OptiScaler/dlssnr/**/*.h",
   "OptiScaler/shaders/dlssnr/**/*.cpp",
-  "OptiScaler/shaders/dlssnr/**/*.inl"
+  "OptiScaler/shaders/dlssnr/**/*.inl",
+  "OptiScaler/output/**/*.h"
  ],
  "exclude": [
   "OptiScaler/menu/font/ChineseGlyphRanges.h"

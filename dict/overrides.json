@@ -92,6 +92,20 @@
    }
   ]
  },
+ "OptiScaler/menu/overlay_sensor_parsers.h": {
+  "GPU Temperature": [
+   {
+    "zh": "GPU Temperature",
+    "note": "HWiNFO / MSI Afterburner 上报的传感器标签，被 Contains(label, ...) 用来匹配。译了 GPU 温度就读不到。同名串在 menu_common.cpp 的 Checkbox 里是界面标签，那里照常译。"
+   }
+  ],
+  "GPU Power": [
+   {
+    "zh": "GPU Power",
+    "note": "同上，传感器标签。译了 GPU 功耗行永远空。"
+   }
+  ]
+ },
  "OptiScaler/dlssnr/DlssNr_Menu.cpp": {
   "s": [
    {
