@@ -157,6 +157,52 @@
    }
   ]
  },
+ "OptiScaler/hooks/Vulkan_Hooks.h": {
+  "Immediate (V-Sync Off)": [
+   {
+    "zh": "Immediate (V-Sync Off)",
+    "note": "Vulkan present mode 的标准名（VK_PRESENT_MODE_IMMEDIATE_KHR），用户查 Vulkan 文档时要对得上，保持英文"
+   }
+  ],
+  "Mailbox": [
+   {
+    "zh": "Mailbox",
+    "note": "VK_PRESENT_MODE_MAILBOX_KHR，同上"
+   }
+  ],
+  "FIFO (V-Sync On)": [
+   {
+    "zh": "FIFO (V-Sync On)",
+    "note": "VK_PRESENT_MODE_FIFO_KHR，同上"
+   }
+  ],
+  "FIFO Relaxed (Adaptive)": [
+   {
+    "zh": "FIFO Relaxed (Adaptive)",
+    "note": "VK_PRESENT_MODE_FIFO_RELAXED_KHR，同上"
+   }
+  ],
+  "FIFO Latest Ready": [
+   {
+    "zh": "FIFO Latest Ready",
+    "note": "VK_PRESENT_MODE_FIFO_LATEST_READY_EXT，同上"
+   }
+  ]
+ },
+ "OptiScaler/dlssnr/ModelTapProfiles.h": {
+  "stock Model A": [
+   {
+    "zh": "stock Model A",
+    "note": "ModelTap profile 表的内部名字（第一字段），技术标识，不译"
+   }
+  ],
+  "stock Model B": [
+   {
+    "zh": "stock Model B",
+    "note": "同上"
+   }
+  ]
+ },
  "OptiScaler/menu/menu_common.cpp": {
   "Auto": [
    {
@@ -205,6 +251,12 @@
    {
     "zh": "GPU Power",
     "note": "同上，传感器标签。译了 GPU 功耗行永远空。"
+   }
+  ],
+  "GPU Clock": [
+   {
+    "zh": "GPU Clock",
+    "note": "v0.1.42 新增的传感器标签，被 Contains(label, \"GPU Clock\") 匹配（HWiNFO / Afterburner 上报英文名）。译了 GPU 频率行读不到。同名串在 menu_common.cpp 的 Checkbox 是界面标签，那里照常译。"
    }
   ]
  },

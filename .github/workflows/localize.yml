@@ -103,6 +103,13 @@ jobs:
                 echo "上游最新正式版 $TAG -> 分支 $BR"
               fi
             fi
+            if [ -z "$BR" ] && [ -n "$TAG" ]; then
+              # 分支解析不到时退回 tag 本身（v0.1.42 上游就没开 release/0.1.42 分支，
+              # 而 main 头已经领先 tag 5 个提交 —— 回退 main 会同步到未发布的代码）。
+              # sync_upstream.sh 里是 git fetch upstream <ref>，tag 名同样可用。
+              BR="$TAG"
+              echo "::warning::未能解析上游 release 分支（最新 tag=$TAG），改用 tag 本身"
+            fi
             if [ -z "$BR" ]; then
               BR="main"
               echo "::warning::未能解析上游 release 分支（最新 tag=$TAG），回退 main"

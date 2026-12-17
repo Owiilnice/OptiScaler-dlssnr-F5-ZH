@@ -185,6 +185,41 @@ if ($F5LowSourceZip) {
     Write-Warning "未提供 -F5LowSourceZip：包内不会有 F5Low 帧生成器（OptiScaler\plugins\f5low.dll）与 libxess_fg 1.3.4.95"
 }
 
+# 5.7 NR 引擎集（v0.1.42 新增）。
+#
+#     上游 package_release.ps1 从 OptiScaler\dlssnr\engine_sets\ 的三个文件夹
+#     （NVFP4 (RTX 50) / INT8 (RTX 30+) / FP8 (RTX 30+)）各取一份 set.txt，
+#     并把编出来的 nr_engine.dll 复制一份到每个文件夹下，落在
+#     OptiScaler\nr_kernels\<set>\ ：
+#         set.txt      文件清单（上游 tools\make_engine_lists.py 生成）
+#         nr_engine.dll 插件本体（三份同一个二进制）
+#     权重与内核不进包 —— 玩家自己放 wilsjo2 的 nvfp4 文件夹。
+#
+#     nr_engine.dll 由 OptiScaler.sln 里的 nr_engine 项目编译，输出在
+#     x64\Release\nr_engine\。
+$engineDll = Join-Path $SourceDir 'x64\Release\nr_engine\nr_engine.dll'
+$engineSets = Join-Path $SourceDir 'OptiScaler\dlssnr\engine_sets'
+if (-not (Test-Path -LiteralPath $engineDll -PathType Leaf)) {
+    throw "产物缺 nr_engine.dll（$engineDll）—— 它属于 OptiScaler.sln，编译没带上？"
+}
+$setFolders = @(Get-ChildItem -LiteralPath $engineSets -Directory -ErrorAction SilentlyContinue)
+if ($setFolders.Count -ne 3) {
+    throw "engine_sets 应有三个文件夹（NVFP4 / INT8 / FP8），实际 $($setFolders.Count) 个: $engineSets"
+}
+$engineBytes = [System.IO.File]::ReadAllBytes($engineDll)
+foreach ($set in $setFolders) {
+    $list = Get-Content -LiteralPath (Join-Path $set.FullName 'set.txt') -Raw
+    if ($list -notmatch '(?m)^engine_dll=([A-Za-z0-9_.-]+\.dll)\s*$') {
+        throw "$($set.Name)\set.txt 里没有 engine_dll= 行"
+    }
+    $dllName = $Matches[1]
+    $target = Join-Path $OutDir "OptiScaler\nr_kernels\$($set.Name)"
+    New-Item -ItemType Directory -Force -Path $target | Out-Null
+    Copy-Item -LiteralPath (Join-Path $set.FullName 'set.txt') -Destination (Join-Path $target 'set.txt') -Force
+    [System.IO.File]::WriteAllBytes((Join-Path $target $dllName), $engineBytes)
+    Write-Host ("  引擎集: {0} -> OptiScaler\nr_kernels\{0}\ ({1} + set.txt)" -f $set.Name, $dllName)
+}
+
 # 6. 自检：汉化版的两个标志物必须在产物里，否则说明补丁没生效就打包了
 $dll = Join-Path $OutDir "OptiScaler.dll"
 if (-not (Test-Path $dll)) { throw "产物缺 OptiScaler.dll" }
@@ -221,6 +256,27 @@ if ($F5LowSourceZip) {
     $intel = (Get-Item (Join-Path $OutDir 'OptiScaler\libxess_fg.dll')).VersionInfo.FileVersion
     Write-Host "F5Low: 5 个文件齐全，libxess_fg.dll = $intel"
 }
+
+# NR 引擎集自检：三个文件夹，各有 set.txt 与 nr_engine.dll；版本必须与 OptiScaler.dll 一致
+$kernRoot = Join-Path $OutDir 'OptiScaler\nr_kernels'
+if (-not (Test-Path $kernRoot)) { throw "产物缺 OptiScaler\nr_kernels\" }
+$kernDirs = @(Get-ChildItem -LiteralPath $kernRoot -Directory)
+if ($kernDirs.Count -ne 3) { throw "OptiScaler\nr_kernels\ 应有三个文件夹，实际 $($kernDirs.Count) 个" }
+$optiVer = (Get-Item (Join-Path $OutDir 'OptiScaler.dll')).VersionInfo.FileVersion
+foreach ($d in $kernDirs) {
+    if (-not (Test-Path (Join-Path $d.FullName 'set.txt'))) { throw "产物缺 OptiScaler\nr_kernels\$($d.Name)\set.txt" }
+    $st = Get-Content -LiteralPath (Join-Path $d.FullName 'set.txt') -Raw
+    if ($st -notmatch '(?m)^engine_dll=([A-Za-z0-9_.-]+\.dll)\s*$') {
+        throw "OptiScaler\nr_kernels\$($d.Name)\set.txt 里没有 engine_dll="
+    }
+    $dn = $Matches[1]
+    if (-not (Test-Path (Join-Path $d.FullName $dn))) { throw "产物缺 OptiScaler\nr_kernels\$($d.Name)\$dn" }
+    $ev = (Get-Item (Join-Path $d.FullName $dn)).VersionInfo.FileVersion
+    if ($ev -and $ev -ne $optiVer) {
+        throw "$dn 版本 $ev 与 OptiScaler.dll $optiVer 不一致（stale build）"
+    }
+}
+Write-Host "NR 引擎集: 3 个文件夹齐全（set.txt + nr_engine.dll，版本 $optiVer）"
 
 # 7. 生成 SHA256SUMS.txt（上游发布包里也有，用于校验下载完整性）。
 #    显式用无 BOM 的 UTF-8：PowerShell 5.1 的 -Encoding utf8 会写 BOM，

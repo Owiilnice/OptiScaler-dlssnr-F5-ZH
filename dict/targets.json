@@ -35,6 +35,13 @@
  "exclude": [
   "OptiScaler/menu/font/ChineseGlyphRanges.h",
   "OptiScaler/native/F5LowShaderBytecode.h",
-  "OptiScaler/misc/CustomProviders.h"
+  "OptiScaler/misc/CustomProviders.h",
+  "OptiScaler/dlssnr/engine_nvfp4/shim.cpp",
+  "OptiScaler/dlssnr/engine_nvfp4/wilsjo/NrHost.cpp",
+  "OptiScaler/dlssnr/engine_nvfp4/wilsjo/NrHost.h",
+  "OptiScaler/dlssnr/engine_nvfp4/wilsjo/NrHostPlan.h",
+  "OptiScaler/dlssnr/engine_nvfp4/wilsjo/NrFfnV2.cpp",
+  "OptiScaler/dlssnr/engine_nvfp4/wilsjo/NrNet4.cpp",
+  "OptiScaler/dlssnr/engine_nvfp4/wilsjo/NrSwin4.cpp"
  ]
 }
